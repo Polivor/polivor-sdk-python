@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.beneficiary_status import BeneficiaryStatus
+from typing import cast
 from uuid import UUID
 
 
@@ -27,7 +28,7 @@ class Beneficiary:
             id (UUID):
             external_id (str):
             name (str):
-            iban (str):
+            iban (None | str): The first IBAN account; null when the beneficiary has accounts of other schemes only
             country (str):
             status (BeneficiaryStatus):
      """
@@ -35,7 +36,7 @@ class Beneficiary:
     id: UUID
     external_id: str
     name: str
-    iban: str
+    iban: None | str
     country: str
     status: BeneficiaryStatus
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -51,6 +52,7 @@ class Beneficiary:
 
         name = self.name
 
+        iban: None | str
         iban = self.iban
 
         country = self.country
@@ -85,7 +87,13 @@ class Beneficiary:
 
         name = d.pop("name")
 
-        iban = d.pop("iban")
+        def _parse_iban(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        iban = _parse_iban(d.pop("iban"))
+
 
         country = d.pop("country")
 

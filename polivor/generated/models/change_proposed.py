@@ -8,31 +8,28 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..types import UNSET, Unset
+from typing import Literal, cast
+from uuid import UUID
 
 
 
 
 
 
-T = TypeVar("T", bound="BeneficiaryRef")
+T = TypeVar("T", bound="ChangeProposed")
 
 
 
 @_attrs_define
-class BeneficiaryRef:
-    """ Unknown fields are ignored. Everything decisive about the beneficiary is computed by Polivor from the allowlist and
-    the IBAN.
-
+class ChangeProposed:
+    """ 
         Attributes:
-            id (str):
-            iban (str):
-            country (str | Unset): Accepted for compatibility and never used
+            change_request_id (UUID):
+            status (Literal['PENDING']):
      """
 
-    id: str
-    iban: str
-    country: str | Unset = UNSET
+    change_request_id: UUID
+    status: Literal['PENDING']
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -40,21 +37,17 @@ class BeneficiaryRef:
 
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        change_request_id = str(self.change_request_id)
 
-        iban = self.iban
-
-        country = self.country
+        status = self.status
 
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
-            "id": id,
-            "iban": iban,
+            "change_request_id": change_request_id,
+            "status": status,
         })
-        if country is not UNSET:
-            field_dict["country"] = country
 
         return field_dict
 
@@ -63,21 +56,23 @@ class BeneficiaryRef:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        id = d.pop("id")
+        change_request_id = UUID(d.pop("change_request_id"))
 
-        iban = d.pop("iban")
 
-        country = d.pop("country", UNSET)
 
-        beneficiary_ref = cls(
-            id=id,
-            iban=iban,
-            country=country,
+
+        status = cast(Literal['PENDING'] , d.pop("status"))
+        if status != 'PENDING':
+            raise ValueError(f"status must match const 'PENDING', got '{status}'")
+
+        change_proposed = cls(
+            change_request_id=change_request_id,
+            status=status,
         )
 
 
-        beneficiary_ref.additional_properties = d
-        return beneficiary_ref
+        change_proposed.additional_properties = d
+        return change_proposed
 
     @property
     def additional_keys(self) -> list[str]:
