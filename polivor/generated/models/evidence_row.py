@@ -27,6 +27,7 @@ T = TypeVar("T", bound="EvidenceRow")
 class EvidenceRow:
     """ 
         Attributes:
+            chain_id (UUID):
             seq (int):
             event_type (str):
             subject_id (UUID):
@@ -38,6 +39,7 @@ class EvidenceRow:
             created_at (datetime.datetime):
      """
 
+    chain_id: UUID
     seq: int
     event_type: str
     subject_id: UUID
@@ -55,6 +57,8 @@ class EvidenceRow:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.evidence_row_payload import EvidenceRowPayload # noqa: PLC0415
+        chain_id = str(self.chain_id)
+
         seq = self.seq
 
         event_type = self.event_type
@@ -77,6 +81,7 @@ class EvidenceRow:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "chain_id": chain_id,
             "seq": seq,
             "event_type": event_type,
             "subject_id": subject_id,
@@ -96,6 +101,11 @@ class EvidenceRow:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.evidence_row_payload import EvidenceRowPayload # noqa: PLC0415
         d = dict(src_dict)
+        chain_id = UUID(d.pop("chain_id"))
+
+
+
+
         seq = d.pop("seq")
 
         event_type = d.pop("event_type")
@@ -124,6 +134,7 @@ class EvidenceRow:
 
 
         evidence_row = cls(
+            chain_id=chain_id,
             seq=seq,
             event_type=event_type,
             subject_id=subject_id,

@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.beneficiary import Beneficiary
 from ...models.beneficiary_create import BeneficiaryCreate
+from ...models.change_proposed import ChangeProposed
 from ...models.problem import Problem
 from typing import cast
 
@@ -41,13 +42,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Beneficiary | Problem | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Beneficiary | ChangeProposed | Problem | None:
     if response.status_code == 201:
         response_201 = Beneficiary.from_dict(response.json())
 
 
 
         return response_201
+
+    if response.status_code == 202:
+        response_202 = ChangeProposed.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 400:
         response_400 = Problem.from_dict(response.json())
@@ -90,7 +98,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Beneficiary | Problem]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Beneficiary | ChangeProposed | Problem]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -104,8 +112,11 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: BeneficiaryCreate,
 
-) -> Response[Beneficiary | Problem]:
-    """ 
+) -> Response[Beneficiary | ChangeProposed | Problem]:
+    """  In a sandbox the beneficiary is entered at once (201). In production a new beneficiary is a proposal
+    that a second person with Approve beneficiary approves in the console (202); it is paid only once
+    approved.
+
     Args:
         body (BeneficiaryCreate):
 
@@ -114,7 +125,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Beneficiary | Problem]
+        Response[Beneficiary | ChangeProposed | Problem]
      """
 
 
@@ -134,8 +145,11 @@ def sync(
     client: AuthenticatedClient | Client,
     body: BeneficiaryCreate,
 
-) -> Beneficiary | Problem | None:
-    """ 
+) -> Beneficiary | ChangeProposed | Problem | None:
+    """  In a sandbox the beneficiary is entered at once (201). In production a new beneficiary is a proposal
+    that a second person with Approve beneficiary approves in the console (202); it is paid only once
+    approved.
+
     Args:
         body (BeneficiaryCreate):
 
@@ -144,7 +158,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Beneficiary | Problem
+        Beneficiary | ChangeProposed | Problem
      """
 
 
@@ -159,8 +173,11 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: BeneficiaryCreate,
 
-) -> Response[Beneficiary | Problem]:
-    """ 
+) -> Response[Beneficiary | ChangeProposed | Problem]:
+    """  In a sandbox the beneficiary is entered at once (201). In production a new beneficiary is a proposal
+    that a second person with Approve beneficiary approves in the console (202); it is paid only once
+    approved.
+
     Args:
         body (BeneficiaryCreate):
 
@@ -169,7 +186,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Beneficiary | Problem]
+        Response[Beneficiary | ChangeProposed | Problem]
      """
 
 
@@ -189,8 +206,11 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: BeneficiaryCreate,
 
-) -> Beneficiary | Problem | None:
-    """ 
+) -> Beneficiary | ChangeProposed | Problem | None:
+    """  In a sandbox the beneficiary is entered at once (201). In production a new beneficiary is a proposal
+    that a second person with Approve beneficiary approves in the console (202); it is paid only once
+    approved.
+
     Args:
         body (BeneficiaryCreate):
 
@@ -199,7 +219,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Beneficiary | Problem
+        Beneficiary | ChangeProposed | Problem
      """
 
 

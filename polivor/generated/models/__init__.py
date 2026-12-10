@@ -1,5 +1,7 @@
 """ Contains all the data models used in inputs/outputs """
 
+from .account import Account
+from .account_scheme import AccountScheme
 from .action import Action
 from .action_payment_type import ActionPaymentType
 from .agent import Agent
@@ -24,11 +26,11 @@ from .authorize_response_outcome import AuthorizeResponseOutcome
 from .beneficiary import Beneficiary
 from .beneficiary_create import BeneficiaryCreate
 from .beneficiary_create_status import BeneficiaryCreateStatus
-from .beneficiary_ref import BeneficiaryRef
 from .beneficiary_status import BeneficiaryStatus
 from .beneficiary_update import BeneficiaryUpdate
 from .beneficiary_update_status import BeneficiaryUpdateStatus
 from .change_agent_owner_body import ChangeAgentOwnerBody
+from .change_proposed import ChangeProposed
 from .check import Check
 from .check_detail import CheckDetail
 from .check_result import CheckResult
@@ -39,6 +41,7 @@ from .denial import Denial
 from .denial_code import DenialCode
 from .evidence_bundle import EvidenceBundle
 from .evidence_bundle_authorizations_item import EvidenceBundleAuthorizationsItem
+from .evidence_chain import EvidenceChain
 from .evidence_row import EvidenceRow
 from .evidence_row_payload import EvidenceRowPayload
 from .execution_report import ExecutionReport
@@ -52,6 +55,7 @@ from .identity_provider_protocol import IdentityProviderProtocol
 from .identity_provider_required_claim import IdentityProviderRequiredClaim
 from .identity_provider_service_provider import IdentityProviderServiceProvider
 from .identity_provider_status import IdentityProviderStatus
+from .identity_provider_warnings_item import IdentityProviderWarningsItem
 from .import_ap_2_mandate_body import ImportAp2MandateBody
 from .json_rpc_message import JsonRpcMessage
 from .json_rpc_message_error import JsonRpcMessageError
@@ -74,6 +78,8 @@ from .principal import Principal
 from .principal_create import PrincipalCreate
 from .problem import Problem
 from .problem_errors_item import ProblemErrorsItem
+from .refresh_identity_provider_saml_metadata_body import RefreshIdentityProviderSamlMetadataBody
+from .replace_identity_provider_client_secret_body import ReplaceIdentityProviderClientSecretBody
 from .revoke_user_sessions_response_200 import RevokeUserSessionsResponse200
 from .signals import Signals
 from .simulate_request import SimulateRequest
@@ -91,6 +97,8 @@ from .webhook_set import WebhookSet
 from .webhook_status import WebhookStatus
 
 __all__ = (
+    "Account",
+    "AccountScheme",
     "Action",
     "ActionPaymentType",
     "Agent",
@@ -115,11 +123,11 @@ __all__ = (
     "Beneficiary",
     "BeneficiaryCreate",
     "BeneficiaryCreateStatus",
-    "BeneficiaryRef",
     "BeneficiaryStatus",
     "BeneficiaryUpdate",
     "BeneficiaryUpdateStatus",
     "ChangeAgentOwnerBody",
+    "ChangeProposed",
     "Check",
     "CheckDetail",
     "CheckResult",
@@ -130,6 +138,7 @@ __all__ = (
     "DenialCode",
     "EvidenceBundle",
     "EvidenceBundleAuthorizationsItem",
+    "EvidenceChain",
     "EvidenceRow",
     "EvidenceRowPayload",
     "ExecutionReport",
@@ -143,6 +152,7 @@ __all__ = (
     "IdentityProviderRequiredClaim",
     "IdentityProviderServiceProvider",
     "IdentityProviderStatus",
+    "IdentityProviderWarningsItem",
     "ImportAp2MandateBody",
     "JsonRpcMessage",
     "JsonRpcMessageError",
@@ -165,6 +175,8 @@ __all__ = (
     "PrincipalCreate",
     "Problem",
     "ProblemErrorsItem",
+    "RefreshIdentityProviderSamlMetadataBody",
+    "ReplaceIdentityProviderClientSecretBody",
     "RevokeUserSessionsResponse200",
     "Signals",
     "SimulateRequest",

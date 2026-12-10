@@ -12,6 +12,7 @@ from ...models.evidence_row import EvidenceRow
 from ...models.problem import Problem
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
@@ -19,6 +20,7 @@ def _get_kwargs(
     *,
     from_seq: int | Unset = UNSET,
     limit: int | Unset = 100,
+    chain_id: UUID | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -30,6 +32,11 @@ def _get_kwargs(
     params["from_seq"] = from_seq
 
     params["limit"] = limit
+
+    json_chain_id: str | Unset = UNSET
+    if not isinstance(chain_id, Unset):
+        json_chain_id = str(chain_id)
+    params["chain_id"] = json_chain_id
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -93,12 +100,14 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     from_seq: int | Unset = UNSET,
     limit: int | Unset = 100,
+    chain_id: UUID | Unset = UNSET,
 
 ) -> Response[Problem | list[EvidenceRow]]:
     """ 
     Args:
         from_seq (int | Unset):
         limit (int | Unset):  Default: 100.
+        chain_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -112,6 +121,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         from_seq=from_seq,
 limit=limit,
+chain_id=chain_id,
 
     )
 
@@ -126,12 +136,14 @@ def sync(
     client: AuthenticatedClient | Client,
     from_seq: int | Unset = UNSET,
     limit: int | Unset = 100,
+    chain_id: UUID | Unset = UNSET,
 
 ) -> Problem | list[EvidenceRow] | None:
     """ 
     Args:
         from_seq (int | Unset):
         limit (int | Unset):  Default: 100.
+        chain_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -146,6 +158,7 @@ def sync(
         client=client,
 from_seq=from_seq,
 limit=limit,
+chain_id=chain_id,
 
     ).parsed
 
@@ -154,12 +167,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     from_seq: int | Unset = UNSET,
     limit: int | Unset = 100,
+    chain_id: UUID | Unset = UNSET,
 
 ) -> Response[Problem | list[EvidenceRow]]:
     """ 
     Args:
         from_seq (int | Unset):
         limit (int | Unset):  Default: 100.
+        chain_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -173,6 +188,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         from_seq=from_seq,
 limit=limit,
+chain_id=chain_id,
 
     )
 
@@ -187,12 +203,14 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     from_seq: int | Unset = UNSET,
     limit: int | Unset = 100,
+    chain_id: UUID | Unset = UNSET,
 
 ) -> Problem | list[EvidenceRow] | None:
     """ 
     Args:
         from_seq (int | Unset):
         limit (int | Unset):  Default: 100.
+        chain_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -207,5 +225,6 @@ async def asyncio(
         client=client,
 from_seq=from_seq,
 limit=limit,
+chain_id=chain_id,
 
     )).parsed

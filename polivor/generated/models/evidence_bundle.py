@@ -37,6 +37,7 @@ class EvidenceBundle:
         Attributes:
             format_ (Literal['polivor.evidence-bundle/v1']):
             tenant_id (UUID):
+            chain_id (UUID):
             exported_at (datetime.datetime):
             from_seq (int):
             to_seq (int):
@@ -47,6 +48,7 @@ class EvidenceBundle:
 
     format_: Literal['polivor.evidence-bundle/v1']
     tenant_id: UUID
+    chain_id: UUID
     exported_at: datetime.datetime
     from_seq: int
     to_seq: int
@@ -66,6 +68,8 @@ class EvidenceBundle:
         format_ = self.format_
 
         tenant_id = str(self.tenant_id)
+
+        chain_id = str(self.chain_id)
 
         exported_at = self.exported_at.isoformat()
 
@@ -95,6 +99,7 @@ class EvidenceBundle:
         field_dict.update({
             "format": format_,
             "tenant_id": tenant_id,
+            "chain_id": chain_id,
             "exported_at": exported_at,
             "from_seq": from_seq,
             "to_seq": to_seq,
@@ -118,6 +123,11 @@ class EvidenceBundle:
             raise ValueError(f"format must match const 'polivor.evidence-bundle/v1', got '{format_}'")
 
         tenant_id = UUID(d.pop("tenant_id"))
+
+
+
+
+        chain_id = UUID(d.pop("chain_id"))
 
 
 
@@ -159,6 +169,7 @@ class EvidenceBundle:
         evidence_bundle = cls(
             format_=format_,
             tenant_id=tenant_id,
+            chain_id=chain_id,
             exported_at=exported_at,
             from_seq=from_seq,
             to_seq=to_seq,

@@ -9,11 +9,10 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.action_payment_type import ActionPaymentType
+from ..types import UNSET, Unset
 from typing import cast
 from typing import Literal, cast
 
-if TYPE_CHECKING:
-  from ..models.beneficiary_ref import BeneficiaryRef
 
 
 
@@ -33,9 +32,13 @@ class Action:
             currency (str):
             debtor_account (str):
             payment_type (ActionPaymentType):
-            beneficiary (BeneficiaryRef): Unknown fields are ignored. Everything decisive about the beneficiary is computed
-                by Polivor from the allowlist and the IBAN.
+            beneficiary (Any): Unknown fields are ignored. Everything decisive about the beneficiary is computed by Polivor
+                from the beneficiary list of the agent's legal entity and the account named, an IBAN or an account of another
+                scheme.
             reference (str):
+            fx_rate (str | Unset): For a payment in another currency than the legal entity's: the rate the agent expects to
+                pay, as units of the payment currency for one unit of the base currency. It can only make the check stricter:
+                the larger amount counts, and a rate far from the reference sends the payment to a person.
      """
 
     type_: Literal['PayInvoice']
@@ -43,8 +46,9 @@ class Action:
     currency: str
     debtor_account: str
     payment_type: ActionPaymentType
-    beneficiary: BeneficiaryRef
+    beneficiary: Any
     reference: str
+    fx_rate: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -52,7 +56,6 @@ class Action:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.beneficiary_ref import BeneficiaryRef # noqa: PLC0415
         type_ = self.type_
 
         amount_minor = self.amount_minor
@@ -63,9 +66,12 @@ class Action:
 
         payment_type = self.payment_type.value
 
-        beneficiary = self.beneficiary.to_dict()
+        beneficiary: Any
+        beneficiary = self.beneficiary
 
         reference = self.reference
+
+        fx_rate = self.fx_rate
 
 
         field_dict: dict[str, Any] = {}
@@ -79,6 +85,8 @@ class Action:
             "beneficiary": beneficiary,
             "reference": reference,
         })
+        if fx_rate is not UNSET:
+            field_dict["fx_rate"] = fx_rate
 
         return field_dict
 
@@ -86,7 +94,6 @@ class Action:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.beneficiary_ref import BeneficiaryRef # noqa: PLC0415
         d = dict(src_dict)
         type_ = cast(Literal['PayInvoice'] , d.pop("type"))
         if type_ != 'PayInvoice':
@@ -103,12 +110,15 @@ class Action:
 
 
 
-        beneficiary = BeneficiaryRef.from_dict(d.pop("beneficiary"))
+        def _parse_beneficiary(data: object) -> Any:
+            return cast(Any, data)
 
-
+        beneficiary = _parse_beneficiary(d.pop("beneficiary"))
 
 
         reference = d.pop("reference")
+
+        fx_rate = d.pop("fx_rate", UNSET)
 
         action = cls(
             type_=type_,
@@ -118,6 +128,7 @@ class Action:
             payment_type=payment_type,
             beneficiary=beneficiary,
             reference=reference,
+            fx_rate=fx_rate,
         )
 
 
