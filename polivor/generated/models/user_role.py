@@ -8,7 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..models.user_role_role import UserRoleRole
+from ..models.tenant_role import TenantRole
 
 
 
@@ -23,10 +23,11 @@ T = TypeVar("T", bound="UserRole")
 class UserRole:
     """ 
         Attributes:
-            role (UserRoleRole): VIEWER reads; APPROVER also approves mandate versions; ADMIN does everything
+            role (TenantRole): A user's role in the tenant: VIEWER reads; APPROVER also approves mandate versions; ADMIN
+                does everything. Named once so generated clients get one type for it.
      """
 
-    role: UserRoleRole
+    role: TenantRole
 
 
 
@@ -49,7 +50,7 @@ class UserRole:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        role = UserRoleRole(d.pop("role"))
+        role = TenantRole(d.pop("role"))
 
 
 

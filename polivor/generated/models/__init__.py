@@ -87,11 +87,12 @@ from .simulate_response import SimulateResponse
 from .simulate_response_mandate import SimulateResponseMandate
 from .simulate_response_outcome import SimulateResponseOutcome
 from .template_params import TemplateParams
+from .tenant_role import TenantRole
 from .trusted_issuer import TrustedIssuer
+from .user import User
 from .user_invite import UserInvite
-from .user_invite_role import UserInviteRole
 from .user_role import UserRole
-from .user_role_role import UserRoleRole
+from .user_status import UserStatus
 from .webhook_configured import WebhookConfigured
 from .webhook_set import WebhookSet
 from .webhook_status import WebhookStatus
@@ -184,11 +185,12 @@ __all__ = (
     "SimulateResponseMandate",
     "SimulateResponseOutcome",
     "TemplateParams",
+    "TenantRole",
     "TrustedIssuer",
+    "User",
     "UserInvite",
-    "UserInviteRole",
     "UserRole",
-    "UserRoleRole",
+    "UserStatus",
     "WebhookConfigured",
     "WebhookSet",
     "WebhookStatus",
