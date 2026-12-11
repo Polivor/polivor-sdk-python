@@ -2,13 +2,14 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
 from ...models.problem import Problem
+from ...models.user import User
 from ...models.user_invite import UserInvite
 from typing import cast
 
@@ -40,7 +41,14 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Problem | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Problem | User | None:
+    if response.status_code == 201:
+        response_201 = User.from_dict(response.json())
+
+
+
+        return response_201
+
     if response.status_code == 400:
         response_400 = Problem.from_dict(response.json())
 
@@ -82,7 +90,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Problem]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Problem | User]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -96,7 +104,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: UserInvite,
 
-) -> Response[Problem]:
+) -> Response[Problem | User]:
     """ Invites a person of the directory as a user. The invitation becomes an active user on the first
     sign-in.
 
@@ -105,10 +113,10 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Problem]
+        Response[Problem | User]
      """
 
 
@@ -128,7 +136,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: UserInvite,
 
-) -> Problem | None:
+) -> Problem | User | None:
     """ Invites a person of the directory as a user. The invitation becomes an active user on the first
     sign-in.
 
@@ -137,10 +145,10 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Problem
+        Problem | User
      """
 
 
@@ -155,7 +163,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: UserInvite,
 
-) -> Response[Problem]:
+) -> Response[Problem | User]:
     """ Invites a person of the directory as a user. The invitation becomes an active user on the first
     sign-in.
 
@@ -164,10 +172,10 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Problem]
+        Response[Problem | User]
      """
 
 
@@ -187,7 +195,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: UserInvite,
 
-) -> Problem | None:
+) -> Problem | User | None:
     """ Invites a person of the directory as a user. The invitation becomes an active user on the first
     sign-in.
 
@@ -196,10 +204,10 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Problem
+        Problem | User
      """
 
 
