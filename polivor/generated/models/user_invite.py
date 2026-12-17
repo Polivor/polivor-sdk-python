@@ -8,7 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..models.user_invite_role import UserInviteRole
+from ..models.tenant_role import TenantRole
 from uuid import UUID
 
 
@@ -25,11 +25,12 @@ class UserInvite:
     """ 
         Attributes:
             person_id (UUID):
-            role (UserInviteRole):
+            role (TenantRole): A user's role in the tenant: VIEWER reads; APPROVER also approves mandate versions; ADMIN
+                does everything. Named once so generated clients get one type for it.
      """
 
     person_id: UUID
-    role: UserInviteRole
+    role: TenantRole
 
 
 
@@ -60,7 +61,7 @@ class UserInvite:
 
 
 
-        role = UserInviteRole(d.pop("role"))
+        role = TenantRole(d.pop("role"))
 
 
 
