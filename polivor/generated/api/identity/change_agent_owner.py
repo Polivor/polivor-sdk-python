@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.agent import Agent
 from ...models.change_agent_owner_body import ChangeAgentOwnerBody
+from ...models.ownership_requested import OwnershipRequested
 from ...models.problem import Problem
 from typing import cast
 from uuid import UUID
@@ -43,13 +44,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Agent | Problem | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Agent | OwnershipRequested | Problem | None:
     if response.status_code == 200:
         response_200 = Agent.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 202:
+        response_202 = OwnershipRequested.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 400:
         response_400 = Problem.from_dict(response.json())
@@ -79,6 +87,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = Problem.from_dict(response.json())
+
+
+
+        return response_409
+
     if response.status_code == 422:
         response_422 = Problem.from_dict(response.json())
 
@@ -92,7 +107,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Agent | Problem]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Agent | OwnershipRequested | Problem]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -107,9 +122,11 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: ChangeAgentOwnerBody,
 
-) -> Response[Agent | Problem]:
-    """ Hands the agent to another person of the directory. One evidence row; a suspension is not lifted by
-    it.
+) -> Response[Agent | OwnershipRequested | Problem]:
+    """ Hands the agent to another person. In a sandbox at once. In production the new owner, an active
+    user, accepts and a holder of Approve ownership approves (202); the current owner stays accountable
+    until then. The agent keeps running for a 7-day grace period, or stops at once with suspend_now. A
+    draft agent is submitted again to the person named.
 
     Args:
         id (UUID):
@@ -117,10 +134,10 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Agent | Problem]
+        Response[Agent | OwnershipRequested | Problem]
      """
 
 
@@ -142,9 +159,11 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ChangeAgentOwnerBody,
 
-) -> Agent | Problem | None:
-    """ Hands the agent to another person of the directory. One evidence row; a suspension is not lifted by
-    it.
+) -> Agent | OwnershipRequested | Problem | None:
+    """ Hands the agent to another person. In a sandbox at once. In production the new owner, an active
+    user, accepts and a holder of Approve ownership approves (202); the current owner stays accountable
+    until then. The agent keeps running for a 7-day grace period, or stops at once with suspend_now. A
+    draft agent is submitted again to the person named.
 
     Args:
         id (UUID):
@@ -152,10 +171,10 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Agent | Problem
+        Agent | OwnershipRequested | Problem
      """
 
 
@@ -172,9 +191,11 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: ChangeAgentOwnerBody,
 
-) -> Response[Agent | Problem]:
-    """ Hands the agent to another person of the directory. One evidence row; a suspension is not lifted by
-    it.
+) -> Response[Agent | OwnershipRequested | Problem]:
+    """ Hands the agent to another person. In a sandbox at once. In production the new owner, an active
+    user, accepts and a holder of Approve ownership approves (202); the current owner stays accountable
+    until then. The agent keeps running for a 7-day grace period, or stops at once with suspend_now. A
+    draft agent is submitted again to the person named.
 
     Args:
         id (UUID):
@@ -182,10 +203,10 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Agent | Problem]
+        Response[Agent | OwnershipRequested | Problem]
      """
 
 
@@ -207,9 +228,11 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ChangeAgentOwnerBody,
 
-) -> Agent | Problem | None:
-    """ Hands the agent to another person of the directory. One evidence row; a suspension is not lifted by
-    it.
+) -> Agent | OwnershipRequested | Problem | None:
+    """ Hands the agent to another person. In a sandbox at once. In production the new owner, an active
+    user, accepts and a holder of Approve ownership approves (202); the current owner stays accountable
+    until then. The agent keeps running for a 7-day grace period, or stops at once with suspend_now. A
+    draft agent is submitted again to the person named.
 
     Args:
         id (UUID):
@@ -217,10 +240,10 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Agent | Problem
+        Agent | OwnershipRequested | Problem
      """
 
 

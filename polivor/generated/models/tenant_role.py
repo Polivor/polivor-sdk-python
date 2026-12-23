@@ -1,6 +1,6 @@
 from enum import StrEnum
 
-class UserRoleRole(StrEnum):
+class TenantRole(StrEnum):
     ADMIN = "ADMIN"
     APPROVER = "APPROVER"
     VIEWER = "VIEWER"

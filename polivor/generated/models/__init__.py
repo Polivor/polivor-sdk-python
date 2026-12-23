@@ -70,6 +70,8 @@ from .mandate_source import MandateSource
 from .mandate_status import MandateStatus
 from .mandate_version_info import MandateVersionInfo
 from .mcp_message_mcp_protocol_version import McpMessageMCPProtocolVersion
+from .ownership_requested import OwnershipRequested
+from .ownership_requested_status import OwnershipRequestedStatus
 from .person import Person
 from .person_create import PersonCreate
 from .policy_version import PolicyVersion
@@ -86,12 +88,15 @@ from .simulate_request import SimulateRequest
 from .simulate_response import SimulateResponse
 from .simulate_response_mandate import SimulateResponseMandate
 from .simulate_response_outcome import SimulateResponseOutcome
+from .step_up_amount import StepUpAmount
+from .step_up_amount_update import StepUpAmountUpdate
 from .template_params import TemplateParams
+from .tenant_role import TenantRole
 from .trusted_issuer import TrustedIssuer
+from .user import User
 from .user_invite import UserInvite
-from .user_invite_role import UserInviteRole
 from .user_role import UserRole
-from .user_role_role import UserRoleRole
+from .user_status import UserStatus
 from .webhook_configured import WebhookConfigured
 from .webhook_set import WebhookSet
 from .webhook_status import WebhookStatus
@@ -167,6 +172,8 @@ __all__ = (
     "MandateStatus",
     "MandateVersionInfo",
     "McpMessageMCPProtocolVersion",
+    "OwnershipRequested",
+    "OwnershipRequestedStatus",
     "Person",
     "PersonCreate",
     "PolicyVersion",
@@ -183,12 +190,15 @@ __all__ = (
     "SimulateResponse",
     "SimulateResponseMandate",
     "SimulateResponseOutcome",
+    "StepUpAmount",
+    "StepUpAmountUpdate",
     "TemplateParams",
+    "TenantRole",
     "TrustedIssuer",
+    "User",
     "UserInvite",
-    "UserInviteRole",
     "UserRole",
-    "UserRoleRole",
+    "UserStatus",
     "WebhookConfigured",
     "WebhookSet",
     "WebhookStatus",
