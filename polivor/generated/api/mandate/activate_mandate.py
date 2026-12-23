@@ -2,12 +2,13 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.change_proposed import ChangeProposed
 from ...models.mandate import Mandate
 from ...models.problem import Problem
 from typing import cast
@@ -35,13 +36,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Mandate | Problem | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ChangeProposed | Mandate | Problem | None:
     if response.status_code == 200:
         response_200 = Mandate.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 202:
+        response_202 = ChangeProposed.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 401:
         response_401 = Problem.from_dict(response.json())
@@ -84,7 +92,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Mandate | Problem]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ChangeProposed | Mandate | Problem]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -98,17 +106,20 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Mandate | Problem]:
-    """ 
+) -> Response[ChangeProposed | Mandate | Problem]:
+    """ Puts the latest version in force. In a sandbox at once. In production it is a proposal: the version
+    goes into force once a second person with Approve mandate, whose approval limit covers every limit
+    of the version, approves it in the console (202).
+
     Args:
         id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Mandate | Problem]
+        Response[ChangeProposed | Mandate | Problem]
      """
 
 
@@ -128,17 +139,20 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Mandate | Problem | None:
-    """ 
+) -> ChangeProposed | Mandate | Problem | None:
+    """ Puts the latest version in force. In a sandbox at once. In production it is a proposal: the version
+    goes into force once a second person with Approve mandate, whose approval limit covers every limit
+    of the version, approves it in the console (202).
+
     Args:
         id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Mandate | Problem
+        ChangeProposed | Mandate | Problem
      """
 
 
@@ -153,17 +167,20 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Mandate | Problem]:
-    """ 
+) -> Response[ChangeProposed | Mandate | Problem]:
+    """ Puts the latest version in force. In a sandbox at once. In production it is a proposal: the version
+    goes into force once a second person with Approve mandate, whose approval limit covers every limit
+    of the version, approves it in the console (202).
+
     Args:
         id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Mandate | Problem]
+        Response[ChangeProposed | Mandate | Problem]
      """
 
 
@@ -183,17 +200,20 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Mandate | Problem | None:
-    """ 
+) -> ChangeProposed | Mandate | Problem | None:
+    """ Puts the latest version in force. In a sandbox at once. In production it is a proposal: the version
+    goes into force once a second person with Approve mandate, whose approval limit covers every limit
+    of the version, approves it in the console (202).
+
     Args:
         id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Mandate | Problem
+        ChangeProposed | Mandate | Problem
      """
 
 

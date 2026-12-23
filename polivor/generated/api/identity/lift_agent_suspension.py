@@ -2,13 +2,14 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
 from ...models.agent import Agent
+from ...models.change_proposed import ChangeProposed
 from ...models.problem import Problem
 from typing import cast
 from uuid import UUID
@@ -35,13 +36,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Agent | Problem | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Agent | ChangeProposed | Problem | None:
     if response.status_code == 200:
         response_200 = Agent.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 202:
+        response_202 = ChangeProposed.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 401:
         response_401 = Problem.from_dict(response.json())
@@ -77,7 +85,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Agent | Problem]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Agent | ChangeProposed | Problem]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -91,18 +99,19 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Agent | Problem]:
-    """ Lifts a suspension; the same mandate version applies again
+) -> Response[Agent | ChangeProposed | Problem]:
+    """ Lifts a suspension; the same mandate version applies again. In a sandbox at once. In production it
+    is a proposal a holder of an approval right approves in the console (202).
 
     Args:
         id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Agent | Problem]
+        Response[Agent | ChangeProposed | Problem]
      """
 
 
@@ -122,18 +131,19 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Agent | Problem | None:
-    """ Lifts a suspension; the same mandate version applies again
+) -> Agent | ChangeProposed | Problem | None:
+    """ Lifts a suspension; the same mandate version applies again. In a sandbox at once. In production it
+    is a proposal a holder of an approval right approves in the console (202).
 
     Args:
         id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Agent | Problem
+        Agent | ChangeProposed | Problem
      """
 
 
@@ -148,18 +158,19 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Agent | Problem]:
-    """ Lifts a suspension; the same mandate version applies again
+) -> Response[Agent | ChangeProposed | Problem]:
+    """ Lifts a suspension; the same mandate version applies again. In a sandbox at once. In production it
+    is a proposal a holder of an approval right approves in the console (202).
 
     Args:
         id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Agent | Problem]
+        Response[Agent | ChangeProposed | Problem]
      """
 
 
@@ -179,18 +190,19 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Agent | Problem | None:
-    """ Lifts a suspension; the same mandate version applies again
+) -> Agent | ChangeProposed | Problem | None:
+    """ Lifts a suspension; the same mandate version applies again. In a sandbox at once. In production it
+    is a proposal a holder of an approval right approves in the console (202).
 
     Args:
         id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Agent | Problem
+        Agent | ChangeProposed | Problem
      """
 
 

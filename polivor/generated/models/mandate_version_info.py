@@ -31,7 +31,9 @@ class MandateVersionInfo:
             revoked (bool):
             valid_from (datetime.datetime):
             valid_until (datetime.datetime):
-            approver_person_id (None | UUID):
+            approver_person_id (None | UUID): Who approved this version, by id in the person directory. The person who
+                approved it in Approvals, or who activated it in a sandbox; for a version activated by a key or before this was
+                recorded, the approver its body names.
      """
 
     version: str
